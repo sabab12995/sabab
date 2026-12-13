@@ -54,7 +54,7 @@ const DATA_PUBLICATIONS = [
     badge:   "Under Review · Journal of Water Process Engineering · 2026",
     venue:   "Under Review in Journal of Water Process Engineering, 2026",
     year:    2026,
-    paperLink: "",
+    paperLink: "https://track.authorhub.elsevier.com/?uuid=af862e20-53c1-48c6-b914-5a240035cc7e",
     image:   "images/pub1.jpg",
     abstract:"Paste the abstract of your paper here.",
     featured: true
