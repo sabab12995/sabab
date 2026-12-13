@@ -12,7 +12,7 @@ const DATA_PERSONAL = {
   lastName:  "Sabab",
   fullName:  "Mahmudur Rahman Sabab",
   photo:     "images/profile.jpeg",
-  uniLine:   "Your Degree / Position<br>Your University, City, Country",
+  uniLine:   "Your Degree / Position<br>NSU, City, Country",
   location:  "Your Area<br>City-0000, Country",
   email:     "sabab12995@gmail.com",
   emailDisplay: "sabab12995@gmail.com",
