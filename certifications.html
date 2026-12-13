@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certifications</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<main class="container">
+  <h1>Certifications</h1>
+  <p class="intro">Some valuable certificates that I earned through my consistent hard work and dedication.</p>
+  <div id="certs"></div>
+</main>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+  document.getElementById("certs").innerHTML = DATA_CERTS.map(c => `
+    <div class="cert-block">
+      <div class="cert-image"><img src="${c.image}" alt="${c.title}" ${FALLBACK}></div>
+      <div class="cert-details">
+        <h2>${c.title}</h2>
+        ${c.details.map(([k, v]) => `<p><span class="label">${k}:</span> ${v}</p>`).join("")}
+        <div class="skills">${c.skills.map(s => `<span>${s}</span>`).join("")}</div>
+        ${c.verifyLink ? `<p class="verification">Verification: <a href="${c.verifyLink}" target="_blank">View Certificate</a></p>` : ""}
+      </div>
+    </div>`).join("");
+</script>
+</body>
+</html>

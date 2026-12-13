@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awards</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<main class="container">
+  <h1>Awards</h1>
+  <p class="awards-intro">Noteworthy honors and awards received in reversed chronological order.</p>
+  <div id="awards-container"></div>
+</main>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+  const grouped = {};
+  DATA_AWARDS.forEach(a => (grouped[a.year] = grouped[a.year] || []).push(a));
+  const box = document.getElementById("awards-container");
+  Object.keys(grouped).sort((a, b) => b - a).forEach(year => {
+    box.insertAdjacentHTML("beforeend", `<div class="year-heading">${year}</div>`);
+    grouped[year].forEach((a, idx) => {
+      const uid = `${year}-${idx}`, e = document.createElement("div");
+      e.className = "award-entry";
+      e.innerHTML = `
+        <div class="award-images">${a.images.map(s => `<img src="${s}" alt="${a.title}" ${FALLBACK}>`).join("")}</div>
+        <div class="award-content">
+          <div class="award-date">${year} - ${a.month}</div>
+          <div class="award-title">${a.title}</div>
+          <div class="award-desc collapsed" id="desc-${uid}">${a.description}</div>
+          <button class="read-more-btn" id="btn-${uid}">Read more</button>
+          ${a.links.length ? `<div class="award-links">${a.links.map(l => `<a href="${l.url}" class="award-link" target="_blank">${l.label}</a>`).join("")}</div>` : ""}
+        </div>`;
+      e.querySelector(".read-more-btn").onclick = () => {
+        const d = document.getElementById("desc-" + uid), b = document.getElementById("btn-" + uid);
+        const c = d.classList.toggle("collapsed"); b.textContent = c ? "Read more" : "Read less";
+      };
+      box.appendChild(e);
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <section class="cv-section">
+    <h2>Curriculum Vitae</h2>
+    <div class="cv-pdf-preview">
+      <h3>CV PDF Preview</h3>
+      <p style="margin-top: 10px;"><a class="link-button" id="cv-link" href="#" target="_blank">Open Full CV</a></p>
+    </div>
+    <hr class="cv-divider">
+    <h3>General</h3>
+    <div id="cv-general"></div>
+    <hr class="cv-divider">
+    <h3>Education</h3>
+    <div id="cv-edu"></div>
+    <hr class="cv-divider">
+    <h3>Skills</h3>
+    <div id="cv-skills"></div>
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+  const P = DATA_PERSONAL;
+  document.getElementById("cv-link").href = P.cvLink;
+  document.getElementById("cv-general").innerHTML = `
+    <p><span class="label">Full Name:</span> ${P.fullName}</p>
+    <p><span class="label">Email:</span> ${P.email}</p>
+    <p><span class="label">Pronouns:</span> ${P.pronouns}</p>
+    <p><span class="label">Links:</span> ${P.socials.map(s => `<a class="link-button" href="${s.url}" target="_blank">${s.title}</a>`).join("")}</p>`;
+  document.getElementById("cv-edu").innerHTML = DATA_CV.education.map(e => `
+    <p><span class="tag">${e.years}</span><br><strong>${e.degree}</strong><br>
+    <span class="university">${e.school}</span>${e.dept}<br>${e.bullets.map(b => "• " + b).join("<br>")}</p>`).join("");
+  document.getElementById("cv-skills").innerHTML =
+    DATA_CV.skills.map(([k, v]) => `<p><span class="label">${k}:</span> ${v}</p>`).join("");
+</script>
+</body>
+</html>

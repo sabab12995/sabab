@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<main class="container">
+  <div class="about-wrapper">
+    <div class="about-left">
+      <img id="photo" alt="Profile photo">
+      <h3 id="name3"></h3>
+      <div class="uni" id="uni"></div>
+      <div class="contact-block" id="contact"></div>
+      <div class="social-icons" id="socials"></div>
+    </div>
+    <div class="about-right">
+      <h1 id="name1"></h1>
+      <p class="subtitle" id="subtitle"></p>
+      <div id="bio"></div>
+    </div>
+  </div>
+
+  <div class="carousel-section">
+    <div class="carousel-track" id="carouselTrack"></div>
+    <button class="carousel-btn prev" onclick="moveCarousel(-1)">&#8249;</button>
+    <button class="carousel-btn next" onclick="moveCarousel(1)">&#8250;</button>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </div>
+
+  <h2 class="section-h2"><a href="#">News</a></h2>
+  <table class="news-table" id="news"></table>
+
+  <h2 class="section-h2"><a href="publications.html">Selected Publications</a></h2>
+  <div id="selected-pubs"></div>
+  <p style="text-align:center; margin-top: 8px;">
+    <a href="publications.html" style="color:#b7472a; font-size:14px; font-weight:600; text-decoration:none;">See all publications →</a>
+  </p>
+
+  <div class="about-footer">
+    <div class="social-icons" id="footer-socials" style="justify-content:center; margin-bottom:12px;"></div>
+    Reach me via email at <a id="footer-mail" href="#"></a><br><br>
+    <span id="copyright"></span>
+  </div>
+</main>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+  const P = DATA_PERSONAL;
+  const img = document.getElementById("photo"); img.src = P.photo; img.onerror = () => { img.onerror = null; img.src = PLACEHOLDER; };
+  document.getElementById("name3").textContent = P.fullName;
+  document.getElementById("name1").textContent = P.fullName;
+  document.getElementById("uni").innerHTML = P.uniLine;
+  document.getElementById("subtitle").textContent = P.subtitle;
+  document.getElementById("bio").innerHTML = P.bio.map(t => `<p>${t}</p>`).join("");
+  document.getElementById("contact").innerHTML =
+    `<strong>Location</strong>${P.location}<strong>Contact</strong><a href="mailto:${P.email}">${P.emailDisplay}</a>`;
+  const icons = P.socials.map(s => `<a href="${s.url}" target="_blank" title="${s.title}">${s.icon}</a>`).join("")
+              + `<a href="mailto:${P.email}" title="Email">✉️</a>`;
+  document.getElementById("socials").innerHTML = icons;
+  document.getElementById("footer-socials").innerHTML = icons;
+  const fm = document.getElementById("footer-mail"); fm.href = "mailto:" + P.email; fm.textContent = P.emailDisplay;
+  document.getElementById("copyright").textContent = `© Copyright ${new Date().getFullYear()} ${P.fullName}. Last updated: ${P.lastUpdated}.`;
+
+  document.getElementById("news").innerHTML =
+    DATA_NEWS.map(n => `<tr><td>${n.date}</td><td>${n.text}</td></tr>`).join("");
+
+  document.getElementById("selected-pubs").innerHTML =
+    DATA_PUBLICATIONS.filter(p => p.featured).map((p, i) => `
+      <div class="pub-item">
+        <div class="pub-num">${i + 1}.</div>
+        <div class="pub-thumb"><img src="${p.image}" alt="${p.title}" ${FALLBACK}></div>
+        <div class="pub-content">
+          <span class="pub-venue-badge">${p.badge || p.venue}</span>
+          <div class="pub-title">${p.title}</div>
+          <div class="pub-authors">${p.authors.map(a => a === p.me ? `<em>${a}</em>` : a).join(", ")}</div>
+          <div class="pub-meta">${p.venue}</div>
+          <div class="pub-links">
+            <a href="#" class="pub-link abs-toggle">Abs</a>
+            ${p.paperLink ? `<a href="${p.paperLink}" target="_blank" class="pub-link">Paper</a>` : ""}
+          </div>
+          <div class="pub-abstract">${p.abstract}</div>
+        </div>
+      </div>`).join("");
+  document.querySelectorAll(".abs-toggle").forEach(btn => btn.addEventListener("click", function (e) {
+    e.preventDefault();
+    const abs = this.closest(".pub-content").querySelector(".pub-abstract");
+    const open = abs.style.display === "block";
+    abs.style.display = open ? "none" : "block"; this.textContent = open ? "Abs" : "Hide";
+  }));
+
+  // Carousel
+  const track = document.getElementById("carouselTrack"), dotsEl = document.getElementById("carouselDots");
+  track.innerHTML = P.carousel.map(c => `<img src="${c.src}" alt="${c.alt}" ${FALLBACK}>`).join("");
+  const total = P.carousel.length; let current = 0, timer;
+  for (let i = 0; i < total; i++) { const d = document.createElement("span"); if (i === 0) d.classList.add("active"); d.onclick = () => goTo(i); dotsEl.appendChild(d); }
+  function goTo(i) { current = (i + total) % total; track.style.transform = `translateX(-${current * 100}%)`;
+    dotsEl.querySelectorAll("span").forEach((d, k) => d.classList.toggle("active", k === current)); resetTimer(); }
+  function moveCarousel(dir) { goTo(current + dir); }
+  function resetTimer() { clearInterval(timer); if (total > 1) timer = setInterval(() => goTo(current + 1), 4500); }
+  resetTimer();
+</script>
+</body>
+</html>
