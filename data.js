@@ -48,11 +48,11 @@ const DATA_NEWS = [
    me              -> your name as written in authors (highlighted)                  */
 const DATA_PUBLICATIONS = [
   {
-    title:   "Your Paper Title Goes Here",
-    authors: ["Mahmudur Rahman Sabab", "Co-author One", "Co-author Two"],
+    title:   "Does process nitrous oxide change textile wastewater reuse plans? A cost-carbon groundwater analysis for the Dhaka industrial belt, Bangladesh",
+    authors: ["Rupok Islam Avi", "Parth Pratim Das Pritam", "Mahmudur Rahman Sabab"],
     me:      "Mahmudur Rahman Sabab",
-    badge:   "Under Review · Journal Name · 2026",
-    venue:   "Under Review in Journal Name, 2026",
+    badge:   "Under Review · Journal of Water Process Engineering · 2026",
+    venue:   "Under Review in Journal of Water Process Engineering, 2026",
     year:    2026,
     paperLink: "",
     image:   "images/pub1.jpg",
